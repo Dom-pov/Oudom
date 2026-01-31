@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body style="background: #000; display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <canvas id="heart"></canvas>
+    <script>
+        const canvas = document.getElementById('heart');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 600; canvas.height = 600;
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.save();
+            ctx.translate(300, 300);
+            ctx.beginPath();
+            for (let t = 0; t < Math.PI * 2; t += 0.01) {
+                // រូបមន្តបេះដូង
+                let x = 16 * Math.pow(Math.sin(t), 3);
+                let y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                let s = 10 + Math.sin(Date.now() / 200) * 2; // ចលនាលោត
+                ctx.lineTo(x * s, y * s);
+            }
+            ctx.strokeStyle = '#ff1493';
+            ctx.lineWidth = 2;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#ff1493';
+            ctx.stroke();
+            ctx.restore();
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
